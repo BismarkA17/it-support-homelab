@@ -34,3 +34,23 @@ Notes:
 - Script doesn't set DisplayName; fix in a later session
 - Password and lockout policies must be set at domain level (Default Domain Policy), not on an OU
 - Disable leavers rather than deleting, to keep files, mailbox and audit trail
+
+## Session 3: File shares, Group Policy, DHCP, printing and tickets
+
+Date: 2026-12-15
+
+- Upgraded the Azure subscription to Pay-As-You-Go (free trial ending); allowed RDP from the new mobile network range after moving house
+- Reset the xoticadmin password from Cloud Shell with `az vm run-command` (Set-ADAccountPassword)
+- Ran Set-XoticAccess.ps1: 5 department shares (share: Authenticated Users, NTFS: SG-<Dept> Modify, inheritance removed, access-based enumeration); GPOs for S: drive maps (item-level targeting), desktop standards, logon banner (domain root) and USB storage block (Computers OU)
+- Ran Set-XoticServices.ps1: DHCP role authorised in AD, scope 10.0.1.100-200 with exclusions and printer reservations; print server with FIN-Printer-01 and OPS-Printer-01 published in AD and deployed by GPO
+- Verified in GPMC (settings reports), Effective Access (Finance user allowed, Sales user denied), DHCP console and Print Management
+- TICKET-004: Finance user access denied (missing from SG-Finance), fixed and verified
+- TICKET-005: request to unlock a locked account belonging to a disabled leaver; not unlocked, escalated, event 4740 checked
+- TICKET-006: DNS Server service stopped; diagnosed with ping (IP OK) vs nslookup (failed), restarted and checked logs
+- Tried to build LAPTOP-001; blocked by Azure SkuNotAvailable in UK South and UK West, retry planned
+
+Notes:
+
+- Checking Effective Access on C:\Shares instead of C:\Shares\Finance gives misleading results: the parent inherits from C:\
+- Group membership changes need the user to sign out and in
+- Free-trial subscriptions are read-only for a short time while the upgrade to Pay-As-You-Go completes
