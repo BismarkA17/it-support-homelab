@@ -54,3 +54,21 @@ Notes:
 - Checking Effective Access on C:\Shares instead of C:\Shares\Finance gives misleading results: the parent inherits from C:\
 - Group membership changes need the user to sign out and in
 - Free-trial subscriptions are read-only for a short time while the upgrade to Pay-As-You-Go completes
+
+## Session 4: Microsoft 365, Entra ID and Exchange Online
+
+Date: 2026-12-16
+
+- Created a Microsoft 365 Business Premium trial tenant for Xotic Inc (xoticinc.onmicrosoft.com); set the trial to cancel at expiry so it can't roll into a paid plan
+- Created and licensed three staff users (Chloe Harris, James Smith, Sarah Jenkins); fixed a doubled display name
+- Turned off security defaults and created Conditional Access policy "Require MFA - All users" (all users, all resources, require MFA), with the admin account excluded as break-glass
+- Tested as Chloe: first sign-in forced a password change, Entra Password Protection rejected a common password, then MFA registration was enforced
+- Reviewed the sign-in in Entra sign-in logs
+- TICKET-007: new phone, can't get MFA codes; required MFA re-registration and confirmed the new sign-in
+- Exchange admin centre: created an IT Support shared mailbox and an All Staff distribution list; used message trace to confirm a delivered email
+
+Notes:
+
+- Conditional Access and security defaults can't both be on; Conditional Access gives more control
+- Always keep a break-glass admin excluded from MFA policies, or a misconfiguration can lock everyone out
+- Shared mailboxes don't need their own licence
